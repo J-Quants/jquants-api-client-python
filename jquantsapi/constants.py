@@ -291,7 +291,7 @@ EQ_INVESTOR_TYPES_COLUMNS_V2 = [
 # ref. ja https://jpx-jquants.com/ja/spec/mkt-margin-int
 # ref. en https://jpx-jquants.com/en/spec/mkt-margin-int
 # 2026-09-28 リリースの仕様変更（週次 → 日次化・公表日 PubDate と金額 6 項目の追加）後の 16 項目。
-# 日次データ・PubDate・金額 6 項目（*Val）は 2026-09-25 申込分以降のみ値が入り、それ以前は null。
+# 日次データ・金額 6 項目（*Val）は 2026-09-25 申込分以降のみ値が入り、それ以前は null。
 MKT_MARGIN_INTEREST_COLUMNS_V2 = [
     "PubDate",
     "Date",
