@@ -117,8 +117,8 @@ class MktMarginInterestApiV2(BaseApi):
     v2 の信用取引残高 API (`/markets/margin-interest`) のラッパークラス。
 
     2026-09-28 リリースの仕様変更後の 16 項目（PubDate 先頭）を返す。
-    日次データ・PubDate・金額 6 項目は 2026-09-25 申込分以降のみ値が入り、
-    2026-09-24 以前は週末時点（通常は金曜日付）のデータのみで PubDate・金額は null。
+    日次データ・金額 6 項目は 2026-09-25 申込分以降のみ値が入り、
+    2026-09-24 以前は週末時点（通常は金曜日付）のデータのみで金額は null。
     null 列やキー欠落があっても列定義と順序を保つため、他の markets 系 API の
     `df[cols]` ではなく `reindex(columns=cols)` で整形する。
     """
@@ -196,8 +196,8 @@ class MktMarginInterestApiV2(BaseApi):
         # 定義済みカラムの順序 (PubDate 先頭・16 項目) に整形する。
         # 仕様外のキーは破棄し、欠落キーは NaN 列として補う
         df = pd.DataFrame.from_records(data).reindex(columns=cols)
-        # PubDate は 2026-09-24 以前の過去分では null（NaT）。キー欠落時も
-        # datetime64 に揃えるため reindex 後に変換する
+        # null やキー欠落があっても datetime64 に揃えるため（null は NaT）、
+        # reindex 後に変換する
         for col in ["PubDate", "Date"]:
             df[col] = pd.to_datetime(df[col], errors="coerce")
         # ソートは申込日付軸（Date, Code）で固定する。公表日検索時も同じ

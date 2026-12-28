@@ -1168,14 +1168,13 @@ class ClientV2:
             from_yyyymmdd: 申込日付の期間開始日 (YYYYMMDD or YYYY-MM-DD)。code との併用が必須
             to_yyyymmdd: 申込日付の期間終了日 (YYYYMMDD or YYYY-MM-DD)。code との併用が必須
             date_yyyymmdd: 申込日付 (YYYYMMDD or YYYY-MM-DD)
-            published_date_yyyymmdd: 公表日 (YYYYMMDD or YYYY-MM-DD)。
-                公表日が収録されていない 2026-09-24 以前のデータは返却されません
+            published_date_yyyymmdd: 公表日 (YYYYMMDD or YYYY-MM-DD)
         Returns:
             pd.DataFrame: 信用取引残高データ（16 列）
                 (PubDate/Date/Code/IssType/ShrtVol/LongVol/ShrtNegVol/LongNegVol/
                 ShrtStdVol/LongStdVol/ShrtVal/LongVal/ShrtNegVal/LongNegVal/ShrtStdVal/LongStdVal)
-                PubDate と金額 6 項目（*Val）は 2026-09-25 申込分以降のみ値が入り、
-                それ以前は NaT / NaN です。
+                金額 6 項目（*Val）は 2026-09-25 申込分以降のみ値が入り、
+                それ以前は NaN です。
         """
         return self._mkt_margin_interest_api.execute(
             self,

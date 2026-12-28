@@ -1458,7 +1458,7 @@ def test_get_mkt_margin_interest_returns_dataframe():
 
 
 def test_get_mkt_margin_interest_null_pub_date_and_values():
-    """2026-09-24以前の週次データ（PubDate・金額6項目がnull）でも列が保持されることを確認"""
+    """PubDate・金額6項目が null の行（2026-09-24以前の週次データの金額など）でも列が保持されることを確認"""
     record = dict(MKT_MARGIN_INTEREST_RECORD)
     record.update(
         {
